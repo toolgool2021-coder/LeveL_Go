@@ -26,3 +26,10 @@ const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if
 document.querySelectorAll(".stat strong,.result strong").forEach(el=>countObserver.observe(el));
 const navLinks=[...document.querySelectorAll(".navlinks a")];const navSections=navLinks.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
 if(navSections.length){const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle("current",link.getAttribute("href")==="#"+entry.target.id))}}),{rootMargin:"-24% 0px -66% 0px"});navSections.forEach(section=>activeObserver.observe(section))}
+
+/* LevelGo motion flourish */
+document.documentElement.classList.add("motion-ready");
+requestAnimationFrame(()=>document.documentElement.classList.add("motion-live"));
+const updateNavMotion=()=>document.querySelector(".nav")?.classList.toggle("scrolled",window.scrollY>24);
+updateNavMotion();window.addEventListener("scroll",updateNavMotion,{passive:true});
+document.addEventListener("pointerdown",event=>{const button=event.target.closest(".btn");if(!button||motionPreference.matches)return;const rect=button.getBoundingClientRect(),diameter=Math.max(rect.width,rect.height)*1.5,wave=document.createElement("span");wave.className="tap-wave";wave.style.width=wave.style.height=diameter+"px";wave.style.left=(event.clientX-rect.left-diameter/2)+"px";wave.style.top=(event.clientY-rect.top-diameter/2)+"px";button.appendChild(wave);wave.addEventListener("animationend",()=>wave.remove(),{once:true})},{passive:true});
