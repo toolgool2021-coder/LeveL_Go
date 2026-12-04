@@ -53,3 +53,52 @@ body{background-image:radial-gradient(500px circle at var(--pointer-x,85%) var(-
 @keyframes whatsPulse{0%,84%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}92%{box-shadow:0 0 0 7px rgba(34,197,94,.17)}}
 @media(max-width:660px){.motion-item{transform:translateY(22px) scale(.985);filter:blur(3px)}.test-card.is-tilting{animation:none;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.motion-item{opacity:1;transform:none;filter:none;transition:none;will-change:auto}.whatsapp-link,.test-card,.test-glow,.hero:before,.hero:after{animation:none!important}.scroll-progress{display:none}.btn:after{display:none}}
+
+/* LevelGo motion flourish */
+.nav{box-shadow:0 0 0 rgba(15,23,42,0);transition:height .35s var(--motion-out),box-shadow .35s,background .35s}
+.nav.scrolled{box-shadow:0 8px 30px rgba(15,23,42,.075)}
+.navlinks a.current{color:var(--blue)}
+.navlinks a.current:after{width:100%}
+.logo img,.navlinks a,.nav-actions>.btn{transition:transform .35s var(--motion-out),width .35s,height .35s,color .2s}
+.nav.scrolled .logo img{transform:scale(.94);transform-origin:left center}
+.hero-copy>*{opacity:0;animation:heroArrival .85s var(--motion-out) forwards}
+.motion-ready .hero-copy>*:nth-child(1){animation-delay:80ms}
+.motion-ready .hero-copy>*:nth-child(2){animation-delay:170ms}
+.motion-ready .hero-copy>*:nth-child(3){animation-delay:270ms}
+.motion-ready .hero-copy>*:nth-child(4){animation-delay:380ms}
+.motion-ready .hero-copy>*:nth-child(5){animation-delay:470ms}
+.motion-ready .test-scene{animation:sceneArrival 1s var(--motion-out) 220ms both}
+.hero-grid{isolation:isolate}
+.hero-grid:before,.hero-grid:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.hero-grid:before{width:94px;height:94px;right:43%;top:4%;border:1px solid rgba(124,58,237,.17);box-shadow:inset 0 0 22px rgba(124,58,237,.07),0 0 25px rgba(124,58,237,.07);animation:orbitDrift 11s ease-in-out infinite}
+.hero-grid:after{width:13px;height:13px;right:49%;top:22%;background:#f6b64c;box-shadow:0 0 20px 6px rgba(245,158,11,.16);animation:sparkDrift 7s ease-in-out infinite}
+.hero h1 span{background:linear-gradient(105deg,#2563eb 0%,#3b82f6 42%,#7c3aed 75%,#2563eb 100%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:brandShimmer 8s ease-in-out infinite}
+.test-card{overflow:hidden}
+.test-card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,transparent 28%,rgba(255,255,255,.66) 45%,transparent 62%);background-size:220% 100%;background-position:160% 0;opacity:0;transition:opacity .3s}
+.test-card:hover:before{opacity:.72;animation:cardSheen 1.2s var(--motion-out) both}
+.test-icon,.course-icon,.benefit-icon,.contact-item-icon{transition:transform .4s var(--motion-out),box-shadow .4s}
+.test-card:hover .test-icon{transform:rotate(-7deg) scale(1.07);box-shadow:0 12px 26px rgba(37,99,235,.3)}
+.course-row:hover .course-icon,.benefit:hover .benefit-icon,.contact-item:hover .contact-item-icon{transform:rotate(-7deg) scale(1.1);box-shadow:0 8px 18px rgba(37,99,235,.12)}
+.format-tab{transition:transform .25s var(--motion-out),background .25s,color .25s,box-shadow .25s}
+.format-tab:hover{transform:translateY(-2px)}
+.format-tab.active{animation:tabSettle .42s var(--motion-out)}
+.course-arrow{transition:transform .45s var(--motion-out),background .25s,color .25s,box-shadow .25s}
+.course-row:hover .course-arrow{box-shadow:0 8px 18px rgba(37,99,235,.22)}
+.btn{transition:transform .22s var(--motion-out),background .2s,box-shadow .25s}
+.btn:active{transform:scale(.965) translateY(0);transition-duration:.08s}
+.tap-wave{position:absolute;z-index:0;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.48);transform:scale(0);animation:tapWave .65s ease-out forwards}
+.hero-buttons .btn:first-child{box-shadow:0 10px 25px rgba(37,99,235,.18)}
+.hero-buttons .btn:first-child:hover{box-shadow:0 15px 34px rgba(37,99,235,.32)}
+.request-card:focus-within{border-color:#bfdbfe;box-shadow:0 20px 50px rgba(37,99,235,.12);transform:translateY(-3px)}
+.request-card{transition:transform .4s var(--motion-out),box-shadow .4s,border-color .3s}
+@keyframes heroArrival{from{opacity:0;transform:translateY(25px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes sceneArrival{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes orbitDrift{0%,100%{transform:translate(0,0) rotate(0) scale(.94)}50%{transform:translate(13px,-18px) rotate(35deg) scale(1.08)}}
+@keyframes sparkDrift{0%,100%{transform:translate(0,0) scale(.72);opacity:.65}50%{transform:translate(-18px,24px) scale(1.25);opacity:1}}
+@keyframes brandShimmer{0%,60%,100%{background-position:0% 50%}78%{background-position:100% 50%}}
+@keyframes cardSheen{0%{background-position:160% 0}100%{background-position:-80% 0}}
+@keyframes tapWave{to{transform:scale(1);opacity:0}}
+@keyframes tabSettle{0%{transform:scale(.94)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media(max-width:940px){.hero-grid:before{right:38%;width:72px;height:72px}.hero-grid:after{right:44%}}
+@media(max-width:660px){.hero-grid:before{width:55px;height:55px;right:5%;top:49%}.hero-grid:after{right:11%;top:59%;width:9px;height:9px}.motion-ready .hero-copy>*{animation-duration:.7s}.nav.scrolled{height:61px}.nav.scrolled .logo img{transform:scale(.9)}.request-card:focus-within{transform:none}}
+@media(prefers-reduced-motion:reduce){.motion-ready .hero-copy>*,.motion-ready .test-scene,.hero-grid:before,.hero-grid:after,.hero h1 span,.format-tab.active,.test-card:hover:before{animation:none!important;opacity:1;transform:none;filter:none}.tap-wave{display:none}.nav,.logo img,.request-card{transition:none}.navlinks a.current:after{transition:none}}
